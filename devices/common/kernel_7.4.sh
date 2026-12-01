@@ -2,7 +2,7 @@
 
 shopt -s extglob
 
-git clone --depth 1 --single-branch --branch main https://github.com/Jebaitedneko/openwrt new || exit 1
+git clone --depth 1 --single-branch --branch kernel-7.4 https://github.com/graysky2/openwrt new || exit 1
 rm -rf include target/linux target/Config.in scripts/target-metadata.pl package/boot package/devel package/firmware package/kernel package/libs package/network tools toolchain || exit 1
 cd new || exit 1
 
@@ -11,8 +11,8 @@ cp -rf --parents rules.mk include target/linux target/Config.in scripts/target-m
 
 cd - || exit 1
 
-rm -rf target/linux/x86
-git_clone_path kernel-7.4 https://github.com/graysky2/openwrt target/linux/x86
+#rm -rf target/linux/x86
+#git_clone_path kernel-7.4 https://github.com/graysky2/openwrt target/linux/x86
 
 
 cd feeds/packages
