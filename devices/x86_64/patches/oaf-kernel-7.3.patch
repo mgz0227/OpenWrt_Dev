@@ -173,7 +173,7 @@
 @@ -1756,7 +1758,7 @@
  
  		flow->app_id = node->app_id;
- 		flow->feature = node;
+ 		flow->feature_ignore = node->ignore;
 -		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
 +		strscpy_pad(flow->app_name, node->app_name, sizeof(flow->app_name));
  		feature_list_read_unlock();
@@ -182,7 +182,7 @@
 @@ -1766,7 +1768,7 @@
  		AF_LMT_INFO("match dns regex feature, appid=%d, feature = %s\n", node->app_id, node->feature);
  		flow->app_id = node->app_id;
- 		flow->feature = node;
+ 		flow->feature_ignore = node->ignore;
 -		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
 +		strscpy_pad(flow->app_name, node->app_name, sizeof(flow->app_name));
  		feature_list_read_unlock();
@@ -191,7 +191,7 @@
 @@ -1776,7 +1778,7 @@
  		AF_LMT_DEBUG("match feature, appid=%d, feature = %s\n", node->app_id, node->feature);
  		flow->app_id = node->app_id;
- 		flow->feature = node;
+ 		flow->feature_ignore = node->ignore;
 -		strncpy(flow->app_name, node->app_name, sizeof(flow->app_name) - 1);
 +		strscpy_pad(flow->app_name, node->app_name, sizeof(flow->app_name));
  		feature_list_read_unlock();
