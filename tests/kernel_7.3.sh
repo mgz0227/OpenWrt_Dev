@@ -8,7 +8,7 @@ test_root=$(mktemp -d "${TMPDIR:-/tmp}/kernel-7.3-test.XXXXXX")
 trap 'rm -rf -- "$test_root"' EXIT
 export fixture="$test_root/source"
 
-dirs=(include target/linux package/boot package/devel package/firmware package/kernel package/libs package/network tools toolchain config)
+dirs=(include target/linux package/boot package/devel package/firmware package/system package/kernel package/libs package/network tools toolchain config)
 files=(rules.mk target/Config.in scripts/target-metadata.pl scripts/cache-run.sh scripts/build-time-log.sh)
 for path in "${dirs[@]}"; do
     mkdir -p "$fixture/$path" "$test_root/work/$path"
